@@ -49,11 +49,12 @@ const CMDashboard = () => {
       </div>
 
       <div className="grid grid-3 gap-6 mb-8">
-        <div className="card" style={{ gridColumn: 'span 2' }}>
+        {/* Replaced inline style gridColumn with a responsive class col-span-2 */}
+        <div className="card col-span-2">
           <div className="card-header">
             <h2 className="card-title">Department Performance Overview</h2>
           </div>
-          <div style={{ height: '300px' }}>
+          <div style={{ height: '300px', width: '100%' }}>
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={departmentData} margin={{ top: 20, right: 30, left: 0, bottom: 5 }} layout="vertical">
                 <CartesianGrid strokeDasharray="3 3" horizontal={false} />
@@ -94,7 +95,7 @@ const CMDashboard = () => {
              <div className="card-header border-b-0 pb-0">
                <h2 className="card-title text-sm">7-Day Volume Trend</h2>
              </div>
-             <div style={{ height: '150px' }}>
+             <div style={{ height: '150px', width: '100%' }}>
                <ResponsiveContainer width="100%" height="100%">
                  <LineChart data={trendData}>
                    <Tooltip />

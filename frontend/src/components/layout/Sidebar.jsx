@@ -1,9 +1,8 @@
 import React from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, FileText, AlertTriangle, Users, BarChart2, LogOut, Settings, Award } from 'lucide-react';
-import Header from './Header';
+import { LayoutDashboard, FileText, AlertTriangle, Users, BarChart2, LogOut, Settings, Award, X } from 'lucide-react';
 
-const Sidebar = ({ role }) => {
+const Sidebar = ({ role, isOpen, setIsOpen }) => {
   const navigate = useNavigate();
 
   const handleLogout = (e) => {
@@ -51,10 +50,19 @@ const Sidebar = ({ role }) => {
   };
 
   return (
-    <aside className="dashboard-sidebar">
-      <div className="dashboard-sidebar__header">
-        <div className="dashboard-sidebar__role">{role} Portal</div>
-        <div className="dashboard-sidebar__name">{getRoleName()}</div>
+    <aside className={`dashboard-sidebar ${isOpen ? 'dashboard-sidebar--open' : ''}`}>
+      <div className="dashboard-sidebar__header flex-between items-start">
+        <div>
+          <div className="dashboard-sidebar__role">{role} Portal</div>
+          <div className="dashboard-sidebar__name">{getRoleName()}</div>
+        </div>
+        <button 
+          className="dashboard-sidebar__close" 
+          onClick={() => setIsOpen(false)}
+          aria-label="Close Sidebar"
+        >
+          <X size={24} />
+        </button>
       </div>
       
       <nav className="dashboard-sidebar__nav">
@@ -62,6 +70,7 @@ const Sidebar = ({ role }) => {
           <NavLink
             key={link.path}
             to={link.path}
+            onClick={() => setIsOpen(false)}
             className={({ isActive }) => `sidebar-link ${isActive ? 'sidebar-link--active' : ''}`}
           >
             <span className="sidebar-link__icon">{link.icon}</span>
