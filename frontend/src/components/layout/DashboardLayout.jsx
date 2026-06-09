@@ -7,9 +7,10 @@ const DashboardLayout = ({ children, role }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="dashboard-layout">
+    <>
       <Header />
-      <Sidebar role={role} isOpen={sidebarOpen} setIsOpen={setSidebarOpen} />
+      <div className="dashboard-layout">
+        <Sidebar role={role} isOpen={sidebarOpen} setIsOpen={setSidebarOpen} />
       
       {/* Mobile Sidebar Toggle (Floating Action Button) */}
       <button 
@@ -35,6 +36,7 @@ const DashboardLayout = ({ children, role }) => {
         </div>
       </main>
     </div>
+    </>
   );
 };
 
